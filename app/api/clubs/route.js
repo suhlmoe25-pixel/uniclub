@@ -1,3 +1,4 @@
+import { checkWriteAccess } from "@/utils/writeAccess";
 import { NextResponse } from "next/server";
 import { db } from "@/utils/db";
 
@@ -22,6 +23,8 @@ export async function GET() {
 
 // POST - Create a new club
 export async function POST(request) {
+  const denied = checkWriteAccess();
+  if (denied) return denied;
   try {
     const body = await request.json();
 

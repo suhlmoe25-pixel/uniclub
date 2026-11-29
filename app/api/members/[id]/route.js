@@ -1,4 +1,4 @@
-
+import { checkWriteAccess } from "@/utils/writeAccess";
 import { NextResponse } from "next/server";
 import { db } from "@/utils/db";
 
@@ -31,6 +31,8 @@ export async function GET(request, { params }) {
 
 // PUT: Edit member information
 export async function PUT(request, { params }) {
+  const denied = checkWriteAccess();
+  if (denied) return denied;
   try {
     const { id } = await params;
     const data = await request.json();
@@ -116,6 +118,8 @@ export async function PUT(request, { params }) {
 
 // DELETE: Remove a member
 export async function DELETE(request, { params }) {
+  const denied = checkWriteAccess();
+  if (denied) return denied;
   try {
     const { id } = await params;
 
